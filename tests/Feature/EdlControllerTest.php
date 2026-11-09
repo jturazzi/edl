@@ -408,8 +408,11 @@ class EdlControllerTest extends TestCase
     public function test_api_index_search_filters_by_text_technician_and_date(): void
     {
         $this->authUser();
-        Edl::factory()->create(['adresse' => '1 rue Alpha', 'ville' => 'Nantes', 'technicien_nom' => 'MARTIN', 'locataire_nom' => 'DURAND', 'date_edl' => '2026-03-15 10:00:00']);
-        Edl::factory()->create(['adresse' => '2 rue Beta', 'ville' => 'Lyon', 'technicien_nom' => 'BERNARD', 'locataire_nom' => 'PETIT', 'date_edl' => '2026-04-20 10:00:00']);
+        // Noms fixés : la recherche porte aussi sur le créateur et le prénom du
+        // locataire, que la factory génère au hasard (ex. « Martin », « Durand »).
+        $owner = User::factory()->create(['firstname' => 'Paul', 'lastname' => 'Test']);
+        Edl::factory()->create(['user_id' => $owner->id, 'adresse' => '1 rue Alpha', 'ville' => 'Nantes', 'technicien_nom' => 'MARTIN', 'locataire_prenom' => 'Anne', 'locataire_nom' => 'DURAND', 'date_edl' => '2026-03-15 10:00:00']);
+        Edl::factory()->create(['user_id' => $owner->id, 'adresse' => '2 rue Beta', 'ville' => 'Lyon', 'technicien_nom' => 'BERNARD', 'locataire_prenom' => 'Anne', 'locataire_nom' => 'PETIT', 'date_edl' => '2026-04-20 10:00:00']);
 
         foreach (['alpha', 'nantes', 'martin', 'durand', '15/03/2026', '03/2026'] as $q) {
             $r = $this->getJson('/api/edls?q=' . urlencode($q));
