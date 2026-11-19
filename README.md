@@ -67,7 +67,7 @@ Application web de gestion des **États des Lieux** (entrants et sortants) avec 
 
 | Couche | Technologie |
 |---|---|
-| Backend | Laravel 13, PHP 8.5 |
+| Backend | Laravel 13, PHP 8.6 |
 | Frontend | Vue 3 + Vue Router 5, Quasar 2, Tailwind CSS 4 (utilitaires) |
 | Auth | Laravel Socialite + socialiteproviders/microsoft |
 | PDF | barryvdh/laravel-dompdf |
